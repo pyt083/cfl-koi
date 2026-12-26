@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="icon" href="26bd.svg"><title>CFL 数字人互动球场</title>
+<link rel="stylesheet" href="style.css?v=652">
+<body>
+<header><div class="brand"><svg viewBox="0 0 80 58" width="68" fill="white"><path d="M39 10L4 12 31 18M29 23L0 26 27 31M29 36L8 40 34 44"/><circle cx="52" cy="29" r="26"/><g fill="#1263ee" stroke="#1263ee" stroke-linejoin="round" stroke-width="2"><path d="M51 19l10 7-4 11H45l-3-11ZM45 8l7 4 8-4Q52 5 45 8M31 26l7-8 0-6Q32 17 31 26M73 26l-7-8v-6q6 6 7 14M33 39l10 2 4 9q-10-3-14-11M71 39l-10 2-4 9q10-3 14-11"/><path d="M52 10v12M36 17l8 10M67 17l-8 10M41 44l6-9M62 44l-6-9"/></g></svg><b>CFL</b><strong>互动球场</strong></div>
+<nav><button id="musicBtn" title="背景音乐" aria-label="背景音乐" aria-haspopup="dialog"><i data-lucide="music-2"></i></button><button id="voiceBtn" title="音色设置">音色</button><button id="switcher">3D</button><button id="sound" title="关闭声音"></button><button id="historyBtn" title="对话记录"><i data-lucide="history"></i><span>对话记录</span></button><button id="screenBtn" title="全屏"><i data-lucide="maximize"></i></button></nav></header>
+<main><div id="bounds" aria-hidden="true"></div>
+<aside><button class="person active" data-id="0"><div></div><span>小联联</span></button><button class="person" data-id="1"><div></div><span>小赛赛</span></button></aside><canvas id="film"></canvas><button id="playFilm" hidden>点按播放角色动作</button><div class="tools"><button id="actions"><i data-lucide="person-standing"></i>动作库</button><button id="reset" title="重置视角" aria-label="重置视角"><i data-lucide="rotate-ccw"></i></button></div>
+<div class="player"><div class="shadow"></div><canvas id="hero" width="900" height="1110" title="点击打招呼，拖动旋转，滚轮缩放" role="button" tabindex="0" aria-label="和角色打招呼"></canvas></div>
+<section><div class="speaker"><b id="nameTag">小联联</b><small>在线</small><button hidden id="pause">暂停</button><button id="repeat" title="朗读回复"></button></div><div id="reply" aria-live="polite"></div></section>
+</main>
+<footer><div id="ideas"></div><form><button type="button" id="mic" title="点击说话"><i data-lucide="mic"></i></button><input enterkeyhint="send" maxlength="500" autocomplete="off" placeholder="和小联联聊点什么吧…" aria-label="聊天内容"><button id="send" title="发送"></button></form>
+<a id="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="display:block;width:fit-content;margin:4px auto 0;font-size:12px;line-height:20px;color:#fff;text-shadow:0 1px 4px #001936;text-decoration:none;pointer-events:auto">粤ICP备2026209175号</a>
+</footer>
+<dialog><div class="title"><b>对话记录</b><button id="closeBtn" title="关闭"><i data-lucide="x"></i></button></div><article></article><button id="clearBtn">清空当前角色记录</button></dialog><dialog id="motions"><div class="title"><b>动作库</b><button class="close" title="关闭"><i data-lucide="x"></i></button></div><div id="clips"></div><div id="grid"></div></dialog><output hidden></output>
+<dialog id="voiceSettings" aria-labelledby="voiceTitle"><div class="title"><b id="voiceTitle">音色设置</b><button id="voiceClose" aria-label="关闭"><i data-lucide="x"></i></button></div><div class="voiceRow"><label for="voice0">小联联</label><select id="voice0"><option value="quick">快速 · 沉稳</option><option value="soft">柔和 · 舒缓</option><option value="original">火山 · 角色原声</option></select><button id="preview0">试听</button></div><div class="voiceRow"><label for="voice1">小赛赛</label><select id="voice1"><option value="quick">快速 · 明亮</option><option value="soft">柔和 · 轻快</option><option value="original">火山 · 角色原声</option></select><button id="preview1">试听</button></div><div id="voiceBank" hidden><b>百炼音色库</b><small id="voiceCount"></small><input type="search" id="toneSearch" placeholder="搜索名字、风格、场景或版本" aria-label="搜索百炼音色"><select id="toneList" aria-label="百炼音色"></select><audio controls preload="none" id="toneDemo"></audio><small id="toneHint" role="status"></small><div id="applyTone" hidden><button id="apply0">用于小联联</button><button id="apply1">用于小赛赛</button></div></div><p>快速和柔和使用同一款本地合成音色，音高和语速不同。火山原声保留角色音色，需等待整段合成。</p><label class="autoLabel"><input id="autoSend" type="checkbox" checked>连续对话（说完自动发送）</label><div id="aliOption" hidden><label class="autoLabel"><input type="checkbox" id="aliListen" checked>使用阿里云识别（将发送录音）</label></div><small>选择会自动保存在本设备上</small></dialog>
+<dialog id="musicPanel" aria-labelledby="musicTitle">
+<div class="title"><b id="musicTitle">背景音乐</b><button id="musicClose" aria-label="关闭音乐设置"><i data-lucide="x"></i></button></div>
+<div class="musicTrack"><div><b>听海的声音</b></div>
+<button id="musicPower" role="switch" aria-label="背景音乐开关" aria-checked="true"></button></div>
+<label for="musicLevel">音乐音量 <b id="musicValue">20%</b></label>
+<input type="range" id="musicLevel" min="0" max="100" value="20">
+<div id="musicHint" role="status"></div>
+</dialog>
+<audio id="sea" loop playsinline preload="none" src="./sea.mp3"></audio>
+<script src="icons.js"></script><script src="interactive.js?v=641"></script><script src="controls.js?v=641"></script><script defer src="music.js?v=653"></script><script type="module" src="app.js?v=656"></script>
+</body></html>

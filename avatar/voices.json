@@ -1,0 +1,1570 @@
+[
+ {
+  "name": "龙安洋",
+  "id": "longanyang",
+  "desc": "阳光大男孩",
+  "group": "社交陪伴（标杆音色）",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/khzqvb/%E9%BE%99%E5%AE%89%E6%B4%8B.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安欢（V3）",
+  "id": "longanhuan_v3",
+  "desc": "欢脱元气女",
+  "group": "社交陪伴（标杆音色）",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/lolnxw/%E9%BE%99%E5%AE%89%E6%AC%A2.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安欢",
+  "id": "longanhuan",
+  "desc": "欢脱元气女",
+  "group": "社交陪伴（标杆音色）",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/lolnxw/%E9%BE%99%E5%AE%89%E6%AC%A2.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙呼呼",
+  "id": "longhuhu_v3",
+  "desc": "天真烂漫女童",
+  "group": "童声（标杆音色）",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/qxsnvh/%E9%BE%99%E5%91%BC%E5%91%BC.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙泡泡",
+  "id": "longpaopao_v3",
+  "desc": "飞天泡泡音",
+  "group": "智能玩具/儿童故事机",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/hcjrnj/%E9%BE%99%E6%B3%A1%E6%B3%A1.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙杰力豆",
+  "id": "longjielidou_v3",
+  "desc": "阳光顽皮男",
+  "group": "智能玩具/儿童故事机",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/lsdtoy/%E9%BE%99%E6%9D%B0%E5%8A%9B%E8%B1%86.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙仙",
+  "id": "longxian_v3",
+  "desc": "豪放可爱女",
+  "group": "智能玩具/儿童故事机",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/iexyvo/%E9%BE%99%E4%BB%99.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙铃",
+  "id": "longling_v3",
+  "desc": "稚气呆板女",
+  "group": "智能玩具/儿童故事机",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/rkdnzm/%E9%BE%99%E9%93%83.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙闪闪",
+  "id": "longshanshan_v3",
+  "desc": "戏剧化童声",
+  "group": "消费电子-儿童有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/wgyxdc/%E9%BE%99%E9%97%AA%E9%97%AA.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙牛牛",
+  "id": "longniuniu_v3",
+  "desc": "阳光男童声",
+  "group": "消费电子-儿童有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/eozaog/%E9%BE%99%E7%89%9B%E7%89%9B.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙嘉欣",
+  "id": "longjiaxin_v3",
+  "desc": "优雅粤语女",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/jakmyo/%E9%BE%99%E5%98%89%E6%AC%A3.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙嘉怡",
+  "id": "longjiayi_v3",
+  "desc": "知性粤语女",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/dsuxvc/%E9%BE%99%E5%98%89%E6%80%A1.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安粤",
+  "id": "longanyue_v3",
+  "desc": "欢脱粤语男",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/emleqe/%E9%BE%99%E5%AE%89%E7%B2%A4.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙老铁",
+  "id": "longlaotie_v3",
+  "desc": "东北直率男",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/yuxzau/%E9%BE%99%E8%80%81%E9%93%81.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙陕哥",
+  "id": "longshange_v3",
+  "desc": "原味陕北男",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/oltkqv/%E9%BE%99%E9%99%95%E5%93%A5.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安闽",
+  "id": "longanmin_v3",
+  "desc": "清纯萝莉女",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/biokep/%E9%BE%99%E5%AE%89%E9%97%BD.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongkyong",
+  "id": "loongkyong_v3",
+  "desc": "韩语女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/eezgsn/loongkyong.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "Riko",
+  "id": "loongriko_v3",
+  "desc": "二次元霓虹女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/vbcvdf/Riko.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongtomoka",
+  "id": "loongtomoka_v3",
+  "desc": "日语女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/nsevrv/loongtomoka.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongabby",
+  "id": "loongabby_v3",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/zanqxn/loongabby.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongandy",
+  "id": "loongandy_v3",
+  "desc": "美式英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/anhpgt/loongandy.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongannie",
+  "id": "loongannie_v3",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/sgraii/loongannie.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongava",
+  "id": "loongava_v3",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/wpthth/loongava.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongbeth",
+  "id": "loongbeth_v3",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/uqenag/loongbeth.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongbetty",
+  "id": "loongbetty_v3",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/nprwoh/loongbetty.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongcally",
+  "id": "loongcally_v3",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/ssxlxo/loongcally.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongcindy",
+  "id": "loongcindy_v3",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/exqerq/loongcindy.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongdavid",
+  "id": "loongdavid_v3",
+  "desc": "美式英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/chnojy/loongdavid.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongdonna",
+  "id": "loongdonna_v3",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/pfyloh/loongdonna.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongemily",
+  "id": "loongemily_v3",
+  "desc": "英式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/obxqhd/loongemily.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongeric",
+  "id": "loongeric_v3",
+  "desc": "英式英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/cbfkgb/loongeric.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongluna",
+  "id": "loongluna_v3",
+  "desc": "英式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/ellvhy/loongluna.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongluca",
+  "id": "loongluca_v3",
+  "desc": "英式英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/fpfaas/loongluca.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongtomoya",
+  "id": "loongtomoya_v3",
+  "desc": "日语男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/mzdrqv/loongtomoya.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "Yuuna",
+  "id": "loongyuuna_v3",
+  "desc": "日语女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/jqwyne/loongyuuna.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "Yuuma",
+  "id": "loongyuuma_v3",
+  "desc": "日语男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/fyhuhb/loongyuuma.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "Jihun",
+  "id": "loongjihun_v3",
+  "desc": "韩语男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/trddky/loongjihun.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "loongindah",
+  "id": "loongindah_v3",
+  "desc": "印尼女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260410/kucmxk/loongindah.wav",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙飞",
+  "id": "longfei_v3",
+  "desc": "热血磁性男",
+  "group": "诗词朗诵",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/noojqr/%E9%BE%99%E9%A3%9E.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙应笑",
+  "id": "longyingxiao_v3",
+  "desc": "清甜推销女",
+  "group": "电话销售",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/istqlq/%E9%BE%99%E5%BA%94%E7%AC%91.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙应询",
+  "id": "longyingxun_v3",
+  "desc": "年轻青涩男",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/lzhjmw/%E9%BE%99%E5%BA%94%E8%AF%A2.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙应静",
+  "id": "longyingjing_v3",
+  "desc": "低调冷静女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251210/wnnnvw/%E9%BE%99%E5%BA%94%E9%9D%99.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙应聆",
+  "id": "longyingling_v3",
+  "desc": "温和共情女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251210/dqrorx/%E9%BE%99%E5%BA%94%E8%81%86.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙应桃",
+  "id": "longyingtao_v3",
+  "desc": "温柔淡定女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/hmtohx/%E9%BE%99%E5%BA%94%E6%A1%83.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙小淳",
+  "id": "longxiaochun_v3",
+  "desc": "知性积极女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/flmrpr/%E9%BE%99%E5%B0%8F%E6%B7%B3.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙小夏",
+  "id": "longxiaoxia_v3",
+  "desc": "沉稳权威女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/bncrea/%E9%BE%99%E5%B0%8F%E5%A4%8F.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "YUMI",
+  "id": "longyumi_v3",
+  "desc": "正经青年女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/lbchpn/YUMI.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安昀",
+  "id": "longanyun_v3",
+  "desc": "居家暖男",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/jsbqod/%E9%BE%99%E5%AE%89%E6%98%80.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安温",
+  "id": "longanwen_v3",
+  "desc": "优雅知性女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/mwznrm/%E9%BE%99%E5%AE%89%E6%B8%A9.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安莉",
+  "id": "longanli_v3",
+  "desc": "利落从容女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/juyxgb/%E9%BE%99%E5%AE%89%E8%8E%89.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安朗",
+  "id": "longanlang_v3",
+  "desc": "清爽利落男",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/spager/%E9%BE%99%E5%AE%89%E6%9C%97.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙应沐",
+  "id": "longyingmu_v3",
+  "desc": "优雅知性女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/qvbteh/%E9%BE%99%E5%BA%94%E6%B2%90.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安台",
+  "id": "longantai_v3",
+  "desc": "嗲甜台湾女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/jlfjdr/%E9%BE%99%E5%AE%89%E5%8F%B0.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙华",
+  "id": "longhua_v3",
+  "desc": "元气甜美女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/bmmeqr/%E9%BE%99%E5%8D%8E.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙橙",
+  "id": "longcheng_v3",
+  "desc": "智慧青年男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/qagbzd/%E9%BE%99%E6%A9%99.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙泽",
+  "id": "longze_v3",
+  "desc": "温暖元气男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/tkdnwq/%E9%BE%99%E6%B3%BD.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙哲",
+  "id": "longzhe_v3",
+  "desc": "呆板大暖男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/vtyigc/%E9%BE%99%E5%93%B2.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙颜",
+  "id": "longyan_v3",
+  "desc": "温暖春风女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/qljxmn/%E9%BE%99%E9%A2%9C.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙星",
+  "id": "longxing_v3",
+  "desc": "温婉邻家女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/tpsroh/%E9%BE%99%E6%98%9F.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙天",
+  "id": "longtian_v3",
+  "desc": "磁性理智男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/mbkkoa/%E9%BE%99%E5%A4%A9.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙婉",
+  "id": "longwan_v3",
+  "desc": "细腻柔声女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/zqjmxw/%E9%BE%99%E5%A9%89.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙嫱",
+  "id": "longqiang_v3",
+  "desc": "浪漫风情女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/ecdnsw/%E9%BE%99%E5%AB%B1.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙菲菲",
+  "id": "longfeifei_v3",
+  "desc": "甜美娇气女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/ncxhvr/%E9%BE%99%E8%8F%B2%E8%8F%B2.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙浩",
+  "id": "longhao_v3",
+  "desc": "多情忧郁男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/bdluvk/%E9%BE%99%E6%B5%A9.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安柔",
+  "id": "longanrou_v3",
+  "desc": "温柔闺蜜女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251210/xucyrv/%E9%BE%99%E5%AE%89%E6%9F%94.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙寒",
+  "id": "longhan_v3",
+  "desc": "温暖痴情男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251210/dhjimm/%E9%BE%99%E5%AF%92.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安智",
+  "id": "longanzhi_v3",
+  "desc": "睿智轻熟男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/whzljl/%E9%BE%99%E5%AE%89%E6%99%BA.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安灵",
+  "id": "longanling_v3",
+  "desc": "思维灵动女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/kmgknr/%E9%BE%99%E5%AE%89%E7%81%B5.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安雅",
+  "id": "longanya_v3",
+  "desc": "高雅气质女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/tccnbg/%E9%BE%99%E5%AE%89%E9%9B%85.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安亲",
+  "id": "longanqin_v3",
+  "desc": "亲和活泼女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/dpiusw/%E9%BE%99%E5%AE%89%E4%BA%B2.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙妙",
+  "id": "longmiao_v3",
+  "desc": "抑扬顿挫女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/jhevhe/%E9%BE%99%E5%A6%99.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙三叔",
+  "id": "longsanshu_v3",
+  "desc": "沉稳质感男",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/jspsfm/%E9%BE%99%E4%B8%89%E5%8F%94.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙媛",
+  "id": "longyuan_v3",
+  "desc": "温暖治愈女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/pnwdrz/%E9%BE%99%E5%AA%9B.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙悦",
+  "id": "longyue_v3",
+  "desc": "温暖磁性女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/rtaxvh/%E9%BE%99%E6%82%A6.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙修",
+  "id": "longxiu_v3",
+  "desc": "博才说书男",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/bpsefy/%E9%BE%99%E4%BF%AE.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙楠",
+  "id": "longnan_v3",
+  "desc": "睿智青年男",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/nvpzlm/%E9%BE%99%E6%A5%A0.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙婉君",
+  "id": "longwanjun_v3",
+  "desc": "细腻柔声女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/bmrohp/%E9%BE%99%E5%A9%89%E5%90%9B.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙逸尘",
+  "id": "longyichen_v3",
+  "desc": "洒脱活力男",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/rgsfye/%E9%BE%99%E9%80%B8%E5%B0%98.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙老伯",
+  "id": "longlaobo_v3",
+  "desc": "沧桑岁月爷",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/mlmetv/%E9%BE%99%E8%80%81%E4%BC%AF.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙老姨",
+  "id": "longlaoyi_v3",
+  "desc": "烟火从容阿姨",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/gltsou/%E9%BE%99%E8%80%81%E5%A7%A8.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙机器",
+  "id": "longjiqi_v3",
+  "desc": "呆萌机器人",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/upftsm/%E9%BE%99%E6%9C%BA%E5%99%A8.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙猴哥",
+  "id": "longhouge_v3",
+  "desc": "经典猴哥",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/tpwkox/%E9%BE%99%E7%8C%B4%E5%93%A5.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙黛玉",
+  "id": "longdaiyu_v3",
+  "desc": "娇率才女音",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/vzioqa/%E9%BE%99%E9%BB%9B%E7%8E%89.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安燃",
+  "id": "longanran_v3",
+  "desc": "活泼质感女",
+  "group": "直播带货",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/nzdwwg/%E9%BE%99%E5%AE%89%E7%87%83.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安宣",
+  "id": "longanxuan_v3",
+  "desc": "经典直播女",
+  "group": "直播带货",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/agbkwa/%E9%BE%99%E5%AE%89%E5%AE%A3.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙硕",
+  "id": "longshuo_v3",
+  "desc": "博才干练男",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260128/zqsbkd/%E9%BE%99%E7%A1%95.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙书",
+  "id": "longshu_v3",
+  "desc": "沉稳青年男",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260105/tsviqq/%E9%BE%99%E4%B9%A6.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "Bella3.0",
+  "id": "loongbella_v3",
+  "desc": "精准干练女",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/bvvefg/Bella3.0.mp3",
+  "model": "v3-flash"
+ },
+ {
+  "name": "龙安洋",
+  "id": "longanyang",
+  "desc": "阳光大男孩",
+  "group": "社交陪伴（标杆音色）",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/khzqvb/%E9%BE%99%E5%AE%89%E6%B4%8B.mp3",
+  "model": "v3-plus"
+ },
+ {
+  "name": "龙安欢",
+  "id": "longanhuan",
+  "desc": "欢脱元气女",
+  "group": "社交陪伴（标杆音色）",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251117/lolnxw/%E9%BE%99%E5%AE%89%E6%AC%A2.mp3",
+  "model": "v3-plus"
+ },
+ {
+  "name": "龙应笑",
+  "id": "longyingxiao",
+  "desc": "清甜推销女",
+  "group": "电话销售",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/hvbyrx/%E9%BE%99%E5%BA%94%E7%AC%91.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙机器",
+  "id": "longjiqi",
+  "desc": "呆萌机器人",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/vqyqta/%E9%BE%99%E6%9C%BA%E5%99%A8.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙猴哥",
+  "id": "longhouge",
+  "desc": "经典猴哥",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/slzkaa/%E9%BE%99%E7%8C%B4%E5%93%A5.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙机心",
+  "id": "longjixin",
+  "desc": "毒舌心机女",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/ovssxn/%E9%BE%99%E6%9C%BA%E5%BF%83.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安粤",
+  "id": "longanyue",
+  "desc": "欢脱粤语男",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/sluhct/%E9%BE%99%E5%AE%89%E7%B2%A4.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙陕哥",
+  "id": "longshange",
+  "desc": "原味陕北男",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/vqomyc/%E9%BE%99%E9%99%95%E5%93%A5.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安敏",
+  "id": "longanmin",
+  "desc": "甜美闽南女",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/mcmxgh/%E9%BE%99%E5%AE%89%E6%95%8F.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙黛玉",
+  "id": "longdaiyu",
+  "desc": "娇率才女音",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/wywrbk/%E9%BE%99%E9%BB%9B%E7%8E%89.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙高僧",
+  "id": "longgaoseng",
+  "desc": "得道高僧音",
+  "group": "短视频配音",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/zvvknx/%E9%BE%99%E9%AB%98%E5%83%A7.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安莉",
+  "id": "longanli",
+  "desc": "利落从容女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/qeupsn/%E9%BE%99%E5%AE%89%E8%8E%89.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安朗",
+  "id": "longanlang",
+  "desc": "清爽利落男",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/tsrnwi/%E9%BE%99%E5%AE%89%E6%9C%97.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安温",
+  "id": "longanwen",
+  "desc": "优雅知性女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/yxzzsu/%E9%BE%99%E5%AE%89%E6%B8%A9.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安昀",
+  "id": "longanyun",
+  "desc": "居家暖男",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/qxvhdx/%E9%BE%99%E5%AE%89%E6%98%80.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "YUMI",
+  "id": "longyumi_v2",
+  "desc": "正经青年女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/rbfsft/YUMI.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙小淳",
+  "id": "longxiaochun_v2",
+  "desc": "知性积极女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/lzchvc/%E9%BE%99%E5%B0%8F%E6%B7%B3.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙小夏",
+  "id": "longxiaoxia_v2",
+  "desc": "沉稳权威女",
+  "group": "语音助手",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/hefbjz/%E9%BE%99%E5%B0%8F%E5%A4%8F.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙逸尘",
+  "id": "longyichen",
+  "desc": "洒脱活力男",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/pperyq/%E9%BE%99%E9%80%B8%E5%B0%98.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙婉君",
+  "id": "longwanjun",
+  "desc": "细腻柔声女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/tacvta/%E9%BE%99%E5%A9%89%E5%90%9B.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙老伯",
+  "id": "longlaobo",
+  "desc": "沧桑岁月爷",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/kudwut/%E9%BE%99%E8%80%81%E4%BC%AF.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙老姨",
+  "id": "longlaoyi",
+  "desc": "烟火从容阿姨",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/zspyhi/%E9%BE%99%E8%80%81%E5%A7%A8.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙白芷",
+  "id": "longbaizhi",
+  "desc": "睿气旁白女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/ypyjeg/%E9%BE%99%E7%99%BD%E8%8A%B7.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙三叔",
+  "id": "longsanshu",
+  "desc": "沉稳质感男",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/otqtwd/%E9%BE%99%E4%B8%89%E5%8F%94.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙修",
+  "id": "longxiu_v2",
+  "desc": "博才说书男",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/isfcla/%E9%BE%99%E4%BF%AE.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙妙",
+  "id": "longmiao_v2",
+  "desc": "抑扬顿挫女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/ynecbl/%E9%BE%99%E5%A6%99.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙悦",
+  "id": "longyue_v2",
+  "desc": "温暖磁性女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/xladsm/%E9%BE%99%E6%82%A6.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙楠",
+  "id": "longnan_v2",
+  "desc": "睿智青年男",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/tojjob/%E9%BE%99%E6%A5%A0.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙媛",
+  "id": "longyuan_v2",
+  "desc": "温暖治愈女",
+  "group": "有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/nqjskd/%E9%BE%99%E5%AA%9B.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安亲",
+  "id": "longanqin",
+  "desc": "亲和活泼女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/hiywdd/%E9%BE%99%E5%AE%89%E4%BA%B2.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安雅",
+  "id": "longanya",
+  "desc": "高雅气质女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/ynwlzs/%E9%BE%99%E5%AE%89%E9%9B%85.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安朔",
+  "id": "longanshuo",
+  "desc": "干净清爽男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/nybufr/%E9%BE%99%E5%AE%89%E6%9C%94.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安灵",
+  "id": "longanling",
+  "desc": "思维灵动女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/lwdcfc/%E9%BE%99%E5%AE%89%E7%81%B5.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安智",
+  "id": "longanzhi",
+  "desc": "睿智轻熟男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/sovode/%E9%BE%99%E5%AE%89%E6%99%BA.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安柔",
+  "id": "longanrou",
+  "desc": "温柔闺蜜女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/koxfwm/%E9%BE%99%E5%AE%89%E6%9F%94.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙嫱",
+  "id": "longqiang_v2",
+  "desc": "浪漫风情女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/ycatrj/%E9%BE%99%E5%AB%B1.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙寒",
+  "id": "longhan_v2",
+  "desc": "温暖痴情男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/npcvfg/%E9%BE%99%E5%AF%92.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙星",
+  "id": "longxing_v2",
+  "desc": "温婉邻家女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/gqlaod/%E9%BE%99%E6%98%9F.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙华",
+  "id": "longhua_v2",
+  "desc": "元气甜美女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/cvtzjh/%E9%BE%99%E5%8D%8E.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙婉",
+  "id": "longwan_v2",
+  "desc": "积极知性女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/ybizun/%E9%BE%99%E5%A9%89.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙橙",
+  "id": "longcheng_v2",
+  "desc": "智慧青年男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/yxlcev/%E9%BE%99%E6%A9%99.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙菲菲",
+  "id": "longfeifei_v2",
+  "desc": "甜美娇气女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/afkidl/%E9%BE%99%E8%8F%B2%E8%8F%B2.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙小诚",
+  "id": "longxiaocheng_v2",
+  "desc": "磁性低音男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/sjhntj/%E9%BE%99%E5%B0%8F%E8%AF%9A.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙哲",
+  "id": "longzhe_v2",
+  "desc": "呆板大暖男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/wogvqz/%E9%BE%99%E5%93%B2.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙颜",
+  "id": "longyan_v2",
+  "desc": "温暖春风女",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/xtfsbk/%E9%BE%99%E9%A2%9C.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙天",
+  "id": "longtian_v2",
+  "desc": "磁性理智男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/vkbkhz/%E9%BE%99%E5%A4%A9.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙泽",
+  "id": "longze_v2",
+  "desc": "温暖元气男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/mdolqm/%E9%BE%99%E6%B3%BD.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙邵",
+  "id": "longshao_v2",
+  "desc": "积极向上男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/krbwty/%E9%BE%99%E9%82%B5.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙浩",
+  "id": "longhao_v2",
+  "desc": "多情忧郁男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/lbljnc/%E9%BE%99%E6%B5%A9.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙深",
+  "id": "kabuleshen_v2",
+  "desc": "实力歌手男",
+  "group": "社交陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250624/uqtctc/%E9%BE%99%E6%B7%B1.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙呼呼",
+  "id": "longhuhu",
+  "desc": "天真烂漫女童",
+  "group": "童声（标杆音色）",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/zfvpjw/%E9%BE%99%E5%91%BC%E5%91%BC.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安培",
+  "id": "longanpei",
+  "desc": "青少年教师女",
+  "group": "消费电子-教育培训",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/qpyqha/%E9%BE%99%E5%AE%89%E5%9F%B9.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙汪汪",
+  "id": "longwangwang",
+  "desc": "台湾少年音",
+  "group": "消费电子-儿童陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/goftfb/%E9%BE%99%E6%B1%AA%E6%B1%AA.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙泡泡",
+  "id": "longpaopao",
+  "desc": "飞天泡泡音",
+  "group": "消费电子-儿童陪伴",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/usrfom/%E9%BE%99%E6%B3%A1%E6%B3%A1.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙闪闪",
+  "id": "longshanshan",
+  "desc": "戏剧化童声",
+  "group": "消费电子-儿童有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/nnygwq/%E9%BE%99%E9%97%AA%E9%97%AA.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙牛牛",
+  "id": "longniuniu",
+  "desc": "阳光男童声",
+  "group": "消费电子-儿童有声书",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/yeljel/%E9%BE%99%E7%89%9B%E7%89%9B.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应沐",
+  "id": "longyingmu",
+  "desc": "优雅知性女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/daptml/%E9%BE%99%E5%BA%94%E6%B2%90.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应询",
+  "id": "longyingxun",
+  "desc": "年轻青涩男",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/lezfco/%E9%BE%99%E5%BA%94%E8%AF%A2.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应催",
+  "id": "longyingcui",
+  "desc": "严肃催收男",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/yyoson/%E9%BE%99%E5%BA%94%E5%82%AC.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应答",
+  "id": "longyingda",
+  "desc": "开朗高音女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/eoxghk/%E9%BE%99%E5%BA%94%E7%AD%94.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应静",
+  "id": "longyingjing",
+  "desc": "低调冷静女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/nbabuh/%E9%BE%99%E5%BA%94%E9%9D%99.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应严",
+  "id": "longyingyan",
+  "desc": "义正严辞女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/vufxoj/%E9%BE%99%E5%BA%94%E4%B8%A5.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应甜",
+  "id": "longyingtian",
+  "desc": "温柔甜美女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/fiiebi/%E9%BE%99%E5%BA%94%E7%94%9C.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应冰",
+  "id": "longyingbing",
+  "desc": "尖锐强势女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/ucqara/%E9%BE%99%E5%BA%94%E5%86%B0.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应桃",
+  "id": "longyingtao",
+  "desc": "温柔淡定女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/ovwghc/%E9%BE%99%E5%BA%94%E6%A1%83.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙应聆",
+  "id": "longyingling",
+  "desc": "温和共情女",
+  "group": "客服",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/ldntih/%E9%BE%99%E5%BA%94%E8%81%86.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安燃",
+  "id": "longanran",
+  "desc": "活泼质感女",
+  "group": "直播带货",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/smffyb/%E9%BE%99%E5%AE%89%E7%87%83.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安宣",
+  "id": "longanxuan",
+  "desc": "经典直播女",
+  "group": "直播带货",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/kcnyee/%E9%BE%99%E5%AE%89%E5%AE%A3.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安冲",
+  "id": "longanchong",
+  "desc": "激情推销男",
+  "group": "直播带货",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/vovswj/%E9%BE%99%E5%AE%89%E5%86%B2.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙安萍",
+  "id": "longanping",
+  "desc": "高亢直播女",
+  "group": "直播带货",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250813/otftuf/%E9%BE%99%E5%AE%89%E8%90%8D.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙杰力豆",
+  "id": "longjielidou_v2",
+  "desc": "阳光顽皮男",
+  "group": "童声",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/xqrzon/%E9%BE%99%E6%9D%B0%E5%8A%9B%E8%B1%86.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙铃",
+  "id": "longling_v2",
+  "desc": "稚气呆板女",
+  "group": "童声",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/qunivx/%E9%BE%99%E9%93%83.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙可",
+  "id": "longke_v2",
+  "desc": "懵懂乖乖女",
+  "group": "童声",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/fpavdo/%E9%BE%99%E5%8F%AF.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙仙",
+  "id": "longxian_v2",
+  "desc": "豪放可爱女",
+  "group": "童声",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/hethqh/%E9%BE%99%E4%BB%99.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙老铁",
+  "id": "longlaotie_v2",
+  "desc": "东北直率男",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/vomcqn/%E9%BE%99%E8%80%81%E9%93%81.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙嘉怡",
+  "id": "longjiayi_v2",
+  "desc": "知性粤语女",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/gzugcz/%E9%BE%99%E5%98%89%E6%80%A1.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙桃",
+  "id": "longtao_v2",
+  "desc": "积极粤语女",
+  "group": "方言",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/fqkjrp/%E9%BE%99%E6%A1%83.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙飞",
+  "id": "longfei_v2",
+  "desc": "热血磁性男",
+  "group": "诗词朗诵",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/liqtfn/%E9%BE%99%E9%A3%9E.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "李白",
+  "id": "libai_v2",
+  "desc": "古代诗仙男",
+  "group": "诗词朗诵",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/jkrnti/%E6%9D%8E%E7%99%BD.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙津",
+  "id": "longjin_v2",
+  "desc": "优雅温润男",
+  "group": "诗词朗诵",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/yfsrer/%E9%BE%99%E6%B4%A5.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙书",
+  "id": "longshu_v2",
+  "desc": "沉稳青年男",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/zihuud/%E9%BE%99%E4%B9%A6.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "Bella2.0",
+  "id": "loongbella_v2",
+  "desc": "精准干练女",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/jbxouw/Bella2.0.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙硕",
+  "id": "longshuo_v2",
+  "desc": "博才干练男",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/mhfnjs/%E9%BE%99%E7%A1%95.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙小白",
+  "id": "longxiaobai_v2",
+  "desc": "沉稳播报女",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/ruqhkp/%E9%BE%99%E5%B0%8F%E7%99%BD.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "龙婧",
+  "id": "longjing_v2",
+  "desc": "典型播音女",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/yryekx/%E9%BE%99%E5%A9%A7.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "loongstella",
+  "id": "loongstella_v2",
+  "desc": "飒爽利落女",
+  "group": "新闻播报",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250617/jfnolr/loongstella.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "loongyuuna",
+  "id": "loongyuuna_v2",
+  "desc": "元气霓虹女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/udwmjr/loongyuuna.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "loongyuuma",
+  "id": "loongyuuma_v2",
+  "desc": "干练霓虹男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/rtivvj/loongyuuma.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "loongjihun",
+  "id": "loongjihun_v2",
+  "desc": "阳光韩国男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251020/eukhgt/loongjihun.mp3",
+  "model": "v2"
+ },
+ {
+  "name": "loongeva",
+  "id": "loongeva_v2",
+  "desc": "知性英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/xyivxq/loongeva.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongbrian",
+  "id": "loongbrian_v2",
+  "desc": "沉稳英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/evasww/loongbrian.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongluna",
+  "id": "loongluna_v2",
+  "desc": "英式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/otfvbi/loongluna.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongluca",
+  "id": "loongluca_v2",
+  "desc": "英式英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/qlvogk/loongluca.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongemily",
+  "id": "loongemily_v2",
+  "desc": "英式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/mprrsl/loongemily.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongeric",
+  "id": "loongeric_v2",
+  "desc": "英式英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/nonkfg/loongeric.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongabby",
+  "id": "loongabby_v2",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/rldxbm/loongabby.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongannie",
+  "id": "loongannie_v2",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/clmmzb/loongannie.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongandy",
+  "id": "loongandy_v2",
+  "desc": "美式英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/mqqzei/loongandy.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongava",
+  "id": "loongava_v2",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/vtqwat/loongava.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongbeth",
+  "id": "loongbeth_v2",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/rcpeak/loongbeth.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongbetty",
+  "id": "loongbetty_v2",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/zmyqjd/loongbetty.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongcindy",
+  "id": "loongcindy_v2",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/umqsuu/loongcindy.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongcally",
+  "id": "loongcally_v2",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/ebfujn/loongcally.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongdavid",
+  "id": "loongdavid_v2",
+  "desc": "美式英文男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/kbhqis/loongdavid.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongdonna",
+  "id": "loongdonna_v2",
+  "desc": "美式英文女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/yjpiqa/loongdonna.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongkyong",
+  "id": "loongkyong_v2",
+  "desc": "韩语女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/cwjeat/loongkyong.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongtomoka",
+  "id": "loongtomoka_v2",
+  "desc": "日语女",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/psiupe/loongtomoka.wav",
+  "model": "v2"
+ },
+ {
+  "name": "loongtomoya",
+  "id": "loongtomoya_v2",
+  "desc": "日语男",
+  "group": "出海营销",
+  "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250618/mjjhps/loongtomoya.wav",
+  "model": "v2"
+ }
+]
