@@ -104,7 +104,7 @@ const post = (path, data, signal) =>
     body: JSON.stringify(data),
     signal,
   }).then((r) => {
-    if (!r.ok) throw Error();
+    if (!r.ok) throw Object.assign(Error(), { status: r.status });
     return r;
   });
 let fast = true,
@@ -200,51 +200,88 @@ function speechQueue(q, style, role = red) {
     network = network
       .then(async () => {
         if (!current() || failed) return;
-        const data = await post(
-          "voice",
-          {
-            text,
-            red: !!role,
-            style: systems.has(style) ? "clone" : style,
-            speaker: systems.has(style) ? style : "",
-            token,
-          },
-          ctrl.signal,
-        );
-        if (style === "clone" || systems.has(style)) {
-          const reader = data.body.getReader();
-          let bytes = new Uint8Array(0),
-            received = false;
-          while (current()) {
-            const { value, done } = await reader.read();
-            if (value) {
-              const all = new Uint8Array(bytes.length + value.length);
-              all.set(bytes);
-              all.set(value, bytes.length);
-              bytes = all;
-            }
-            if (bytes.length >= 4800 || (done && bytes.length)) {
-              const n = bytes.length & ~1;
-              if (!n) throw Error();
-              const samples = new Int16Array(bytes.buffer, 0, n / 2);
-              const chunk = ctx.createBuffer(1, samples.length, 24000);
-              const pcm = chunk.getChannelData(0);
-              for (let j = 0; j < pcm.length; j++) pcm[j] = samples[j] / 32768;
-              enqueue(chunk, "", !received);
-              received = true;
-              bytes = bytes.slice(n);
-            }
-            if (done) {
-              if (!received || bytes.length) throw Error();
-              break;
-            }
-          }
-        } else
-          enqueue(
-            await ctx.decodeAudioData(await data.arrayBuffer()),
-            text,
-            false,
+        let emitted = false;
+        const request = new AbortController();
+        const abort = () => request.abort();
+        ctrl.signal.addEventListener("abort", abort, { once: true });
+        const timer = setTimeout(abort, 15000);
+        try {
+          const data = await post(
+            "voice",
+            {
+              text,
+              red: !!role,
+              style: systems.has(style) ? "clone" : style,
+              speaker: systems.has(style) ? style : "",
+              token,
+            },
+            request.signal,
           );
+          if (style === "clone" || systems.has(style)) {
+            const reader = data.body.getReader();
+            let bytes = new Uint8Array(0),
+              received = false;
+            while (current()) {
+              const { value, done } = await reader.read();
+              if (value) {
+                const all = new Uint8Array(bytes.length + value.length);
+                all.set(bytes);
+                all.set(value, bytes.length);
+                bytes = all;
+              }
+              if (bytes.length >= 4800 || (done && bytes.length)) {
+                const n = bytes.length & ~1;
+                if (!n) throw Error();
+                const samples = new Int16Array(bytes.buffer, 0, n / 2);
+                const chunk = ctx.createBuffer(1, samples.length, 24000);
+                const pcm = chunk.getChannelData(0);
+                for (let j = 0; j < pcm.length; j++)
+                  pcm[j] = samples[j] / 32768;
+                enqueue(chunk, "", !received);
+                emitted = received = true;
+                bytes = bytes.slice(n);
+              }
+              if (done) {
+                if (!received || bytes.length) throw Error();
+                break;
+              }
+            }
+          } else
+            enqueue(
+              await ctx.decodeAudioData(await data.arrayBuffer()),
+              text,
+              false,
+            );
+        } catch (err) {
+          // Do not repeat partially played speech or bypass quota responses.
+          if (
+            !current() ||
+            emitted ||
+            (style !== "clone" && !systems.has(style)) ||
+            [403, 429].includes(err.status)
+          )
+            throw err;
+          const fallback = await post(
+            "voice",
+            {
+              text,
+              red: !!role,
+              style: "quick",
+              token,
+            },
+            ctrl.signal,
+          );
+          const buffer = await ctx.decodeAudioData(
+            await fallback.arrayBuffer(),
+          );
+          if (current()) {
+            notice("当前音色不可用，暂用备用音色");
+            enqueue(buffer, text, false);
+          }
+        } finally {
+          clearTimeout(timer);
+          ctrl.signal.removeEventListener("abort", abort);
+        }
       })
       .catch(() => {
         failed = true;
@@ -429,6 +466,7 @@ for (const i of [0, 1]) {
   };
 }
 function welcome() {
+  delete reply.dataset.retry;
   const last = logs[red]
     .filter((m) => m.role === "assistant" && m.voiceToken)
     .slice(-1)[0];
@@ -436,6 +474,7 @@ function welcome() {
   reply.textContent = last?.content || intro[red];
 }
 function greet(text) {
+  delete reply.dataset.retry;
   stop();
   finishMic(true);
   voiceToken = "";
@@ -461,7 +500,11 @@ function select(i) {
   welcome();
   act("挥手");
 }
+reply.addEventListener("click", () => {
+  if (reply.dataset.retry) ask(reply.dataset.retry, false, true);
+});
 async function ask(text, second = false, spoken = false) {
+  delete reply.dataset.retry;
   text = text.trim();
   if (!text) return;
   stop();
@@ -481,10 +524,17 @@ async function ask(text, second = false, spoken = false) {
   const stamp = turn,
     style = chosen(red);
   let queue;
+  const deadline = setTimeout(() => {
+    if (controller !== ctrl) return;
+    stop();
+    motion.idle("请求超时");
+    reply.dataset.retry = text;
+    reply.textContent = "回答超时，点这里重试。";
+  }, 35000);
   busy = true;
   voiceToken = "";
   buttons();
-  reply.textContent = "正在思考…";
+  reply.textContent = spoken ? "你说：" + text + " · 正在思考…" : "正在思考…";
   try {
     const r = await post(
       "chat",
@@ -538,6 +588,7 @@ async function ask(text, second = false, spoken = false) {
       }
     }
     if (ctrl.signal.aborted) return;
+    clearTimeout(deadline);
     if (!answer) throw Error();
     list.push(msg, { role: "assistant", content: answer, voiceToken });
     logs[red] = list.slice(-100);
@@ -560,9 +611,14 @@ async function ask(text, second = false, spoken = false) {
       silence();
       motion.idle("请求失败");
       reply.textContent = "暂时没连上，请再试一次。";
-      if (!spoken) input.value = text;
+      if (spoken) {
+        reply.textContent = "没能收到回答，点这里重试。";
+        reply.dataset.retry = text;
+      } else input.value = text;
+      micState();
     }
   } finally {
+    clearTimeout(deadline);
     if (controller === ctrl) {
       busy = false;
       buttons();
@@ -674,7 +730,9 @@ aliListen.onchange = () => {
 const autoSend = $("#autoSend");
 autoSend.checked = localStorage.getItem("cfl-auto") !== "off";
 
-let live = null;
+let live = null,
+  lastPartial = "",
+  partialAt = 0;
 function recognitionStream(id, chunks) {
   let ws,
     done = (value) => void value,
@@ -697,7 +755,17 @@ function recognitionStream(id, chunks) {
     ws.onmessage = ({ data }) => {
       const event = JSON.parse(data);
       if (event.final) done(event.text);
-      else if (id === mid && event.text) input.placeholder = event.text;
+      else if (
+        id === mid &&
+        recording &&
+        chunks === frames &&
+        event.text &&
+        event.text !== lastPartial
+      ) {
+        lastPartial = event.text;
+        partialAt = performance.now();
+        input.placeholder = event.text;
+      }
     };
     ws.onclose = ws.onerror = () => done(null);
   } catch {
@@ -744,7 +812,8 @@ let track,
   mid = 0,
   recognition;
 let wanted =
-  (localStorage.getItem("cfl-handsfree") ?? (autoSend.checked ? "on" : "off")) === "on";
+  (localStorage.getItem("cfl-handsfree") ??
+    (autoSend.checked ? "on" : "off")) === "on";
 let opening = false,
   epoch = 0,
   finalizing = false,
@@ -756,19 +825,28 @@ let opening = false,
 const mic = $("#mic");
 let micError = "";
 function blockedInput() {
-  return document.hidden || document.querySelector("dialog[open]") ||
-    input.value.trim();
+  return (
+    document.hidden ||
+    document.querySelector("dialog[open]") ||
+    input.value.trim()
+  );
 }
 function micState() {
   const device = track?.getAudioTracks()[0];
-  const running = Boolean(device?.readyState === "live" && device.enabled &&
-    !device.muted && capture?.state === "running");
+  const running = Boolean(
+    device?.readyState === "live" &&
+    device.enabled &&
+    !device.muted &&
+    capture?.state === "running",
+  );
   const active = running && !blockedInput() && !finalizing;
   const rec = active && recording;
-  let state = "off", label = micError || "麦克风关", hint = "点麦克风或打字";
+  let state = "off",
+    label = micError || "麦克风关",
+    hint = "点麦克风或打字";
   if (finalizing) {
     state = "processing";
-    label = "识别中";
+    label = track ? "识别中" : "麦克风关";
     hint = "正在识别上一句";
   } else if (opening) {
     label = "连接中";
@@ -797,21 +875,29 @@ function micState() {
   $("#micLabel").textContent = label;
   $("#micStatus").textContent = label + "，" + hint;
   if (!rec) mic.style.removeProperty("--level");
-  $(".speaker small").textContent = rec ? "正在听" : finalizing ? "识别中" : paused
-    ? "已暂停"
-    : playing
-      ? "说话中"
-      : waiting
-        ? "生成语音中…"
-        : busy
-          ? "回复中"
-          : "在线";
+  $(".speaker small").textContent = rec
+    ? "正在听"
+    : finalizing
+      ? "识别中"
+      : paused
+        ? "已暂停"
+        : playing
+          ? "说话中"
+          : waiting
+            ? "生成语音中…"
+            : busy
+              ? "回复中"
+              : "在线";
   input.placeholder = hint;
 }
 new MutationObserver(() => {
   if (recording && document.querySelector("dialog[open]")) finishMic(true);
   micState();
-}).observe(document.body, {subtree:true, attributes:true, attributeFilter:["open"]});
+}).observe(document.body, {
+  subtree: true,
+  attributes: true,
+  attributeFilter: ["open"],
+});
 function releaseMic() {
   ++epoch;
   opening = false;
@@ -889,6 +975,7 @@ async function finishMic(cancel = false) {
   finalizing = true;
   micState();
   try {
+    reply.textContent = lastPartial ? "你说：" + lastPartial : "正在识别语音…";
     motion.think("user.speech.end");
     sealSegment();
     const results = await Promise.all(parts);
@@ -897,19 +984,19 @@ async function finishMic(cancel = false) {
     const text = results.join("");
     if (text.length > 1000) {
       motion.idle();
-      notice("这段话太长，请分几次说");
+      reply.textContent = "这段话太长，请分几次说";
       return;
     }
     if (id !== mid) return;
     if (text?.trim()) ask(text, false, true);
     else {
       motion.idle();
-      notice("没有听清，请再说一次");
+      reply.textContent = "没有听清，请再说一次";
     }
   } catch {
     if (id === mid) {
       motion.idle();
-      notice("语音识别失败，请重试");
+      reply.textContent = "语音识别失败，请重试";
     }
   } finally {
     if (id === mid) {
@@ -926,6 +1013,9 @@ function beginPhrase() {
   stop();
   cancelInput();
   motion.listen();
+  delete reply.dataset.retry;
+  lastPartial = "";
+  partialAt = 0;
   recording = true;
   frames = buffered;
   recognition = new AbortController();
@@ -933,10 +1023,7 @@ function beginPhrase() {
   micState();
 }
 function processFrame(pcm, rms) {
-  if (
-    finalizing ||
-    blockedInput()
-  ) {
+  if (finalizing || blockedInput()) {
     preroll = [];
     attack = 0;
     return;
@@ -946,10 +1033,12 @@ function processFrame(pcm, rms) {
     rms >
     (playing
       ? Math.max(0.027, background * 3)
-      : Math.max(
-          recording ? 0.003 : 0.0045,
-          background * (recording ? 1.6 : 2.3),
-        ));
+      : busy || waiting
+        ? Math.max(0.012, background * 2.8)
+        : Math.max(
+            recording ? 0.003 : 0.0045,
+            background * (recording ? 1.6 : 2.3),
+          ));
   if (!recording) {
     if (!wanted) return;
     preroll.push(pcm);
@@ -959,7 +1048,7 @@ function processFrame(pcm, rms) {
     attack = loud
       ? attack + pcm.length
       : Math.max(0, attack - pcm.length * (playing ? 2 : 0.5));
-    if (attack >= (playing ? 3000 : 1500)) beginPhrase();
+    if (attack >= (playing || busy || waiting ? 3000 : 1500)) beginPhrase();
     return;
   }
   mic.style.setProperty("--level", Math.min(1, rms * 15).toFixed(2));
@@ -976,10 +1065,15 @@ function processFrame(pcm, rms) {
   frames.push(pcm);
   live.write(pcm);
   quiet = loud ? 0 : quiet + pcm.length;
-  if (quiet >= 24000) {
+  // Background sound can keep the RMS gate open after a completed phrase.
+  const stable = partialAt && performance.now() - partialAt > 2800;
+  if (quiet >= 24000 || (autoSend.checked && stable)) {
     if (autoSend.checked) finishMic();
     else sealSegment();
-  } else if (frames.length >= 550 || performance.now() - segmentStart >= 20000) {
+  } else if (
+    frames.length >= 550 ||
+    performance.now() - segmentStart >= 20000
+  ) {
     sealSegment();
     startSegment();
   }
@@ -1070,7 +1164,11 @@ function setContinuous(on) {
   localStorage.setItem("cfl-handsfree", on ? "on" : "off");
   if (on) openMic();
   else {
-    cancelInput();
+    // Stop the device immediately, but preserve the last utterance and any
+    // ASR final already in flight. Only an explicit interruption cancels it.
+    if (recording) finishMic();
+    preroll = [];
+    attack = quiet = 0;
     releaseMic();
   }
 }
@@ -1080,8 +1178,12 @@ autoSend.onchange = () => {
 };
 mic.onclick = () => {
   if (track || opening || retry) {
+    const sending = recording || finalizing;
+    audio();
     setContinuous(false);
-    notice("麦克风已关闭，再点一次开启");
+    notice(
+      sending ? "麦克风已关闭，正在处理最后一句" : "麦克风已关闭，再点一次开启",
+    );
   } else {
     audio();
     setContinuous(true);
@@ -1089,7 +1191,7 @@ mic.onclick = () => {
 };
 function unlockVoice(e) {
   if (e.target.closest?.("#mic")) return;
-  if (track || opening || waiting) {
+  if (track || opening || waiting || wanted) {
     if (capture && capture.state !== "running")
       capture.resume().catch(() => {});
     if (!paused) audio();
