@@ -675,7 +675,7 @@ const autoSend = $("#autoSend");
 autoSend.checked = localStorage.getItem("cfl-auto") !== "off";
 
 let live = null;
-function recognitionStream(id) {
+function recognitionStream(id, chunks) {
   let ws,
     done = (value) => void value,
     closed = false;
@@ -691,7 +691,7 @@ function recognitionStream(id) {
     );
     ws.onopen = () => {
       if (id !== mid || closed) return ws.close();
-      for (const data of frames) ws.send(data);
+      for (const data of chunks) ws.send(data);
       connected();
     };
     ws.onmessage = ({ data }) => {
@@ -739,11 +739,12 @@ let track,
   source,
   capture,
   frames = [],
-  timeout,
+  parts = [],
+  segmentStart = 0,
   mid = 0,
   recognition;
 let wanted =
-  autoSend.checked && localStorage.getItem("cfl-handsfree") !== "off";
+  (localStorage.getItem("cfl-handsfree") ?? (autoSend.checked ? "on" : "off")) === "on";
 let opening = false,
   epoch = 0,
   finalizing = false,
@@ -756,7 +757,7 @@ const mic = $("#mic");
 let micError = "";
 function blockedInput() {
   return document.hidden || document.querySelector("dialog[open]") ||
-    (autoSend.checked && input.value.trim());
+    input.value.trim();
 }
 function micState() {
   const device = track?.getAudioTracks()[0];
@@ -774,25 +775,24 @@ function micState() {
     hint = "请允许使用麦克风";
   } else if (track && !running) {
     label = "未收音";
-    hint = "点麦克风重试";
+    hint = "轻触页面恢复";
   } else if (running && !active) {
     label = "收音暂停";
     hint = "正在输入文字";
   } else if (rec) {
     state = "record";
     label = "录音中";
-    hint = autoSend.checked ? "说完自动发送" : "再点一次发送";
+    hint = autoSend.checked ? "说完自动发送" : "点右侧发送";
   } else if (active) {
     state = "ready";
     label = "麦克风开";
-    hint = playing && !paused ? "可说话打断" : "等你说话";
+    hint = playing && !paused ? "可说话打断" : "常开，点左侧关闭";
   }
   mic.classList.toggle("armed", running);
   mic.classList.toggle("on", rec);
   mic.dataset.state = state;
   mic.setAttribute("aria-pressed", String(running));
-  mic.title = finalizing ? "取消识别" : recording && !autoSend.checked
-    ? "结束并发送" : running ? "关闭麦克风" : "开启麦克风";
+  mic.title = track || opening || retry ? "关闭麦克风" : "开启麦克风";
   mic.setAttribute("aria-label", label + "，" + mic.title);
   $("#micLabel").textContent = label;
   $("#micStatus").textContent = label + "，" + hint;
@@ -816,6 +816,7 @@ function releaseMic() {
   ++epoch;
   opening = false;
   clearTimeout(retry);
+  retry = null;
   if (node) {
     node.onaudioprocess = null;
     node.disconnect();
@@ -833,7 +834,7 @@ function cancelInput() {
   recognition = null;
   live?.close();
   live = null;
-  clearTimeout(timeout);
+  parts = [];
   recording = finalizing = false;
   frames = [];
   preroll = [];
@@ -841,45 +842,63 @@ function cancelInput() {
   if (active) motion.idle("取消识别");
   micState();
 }
-async function finishMic(cancel = false) {
-  if (cancel) {
-    cancelInput();
-    if (!autoSend.checked && (opening || track)) releaseMic();
-    return;
+// The recognizer limits a stream to 600 frames / 900 kB. Rotate only
+// the ASR connection, keeping the mic and the current question intact.
+async function transcribe(id, stream, chunks) {
+  let text = await stream.finish();
+  if (id !== mid) return;
+  if (!text) {
+    const pcm = new Int16Array(chunks.reduce((n, f) => n + f.length, 0));
+    let offset = 0;
+    for (const frame of chunks) {
+      pcm.set(frame, offset);
+      offset += frame.length;
+    }
+    const ctrl = recognition;
+    const timer = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const r = await fetch("https://cfl.yiyo.work/api/listen", {
+        signal: ctrl.signal,
+        method: "POST",
+        headers: { "X-CFL": "1" },
+        body: pcm,
+      });
+      if (!r.ok) throw Error();
+      text = (await r.json()).text;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return text || "";
+}
+function sealSegment() {
+  if (!live) return;
+  parts.push(transcribe(mid, live, frames).catch(() => null));
+  live = null;
+  frames = [];
+}
+function startSegment() {
+  segmentStart = performance.now();
+  live = recognitionStream(mid, frames);
+}
+async function finishMic(cancel = false) {
+  if (cancel) return cancelInput();
   if (!recording) return;
   const id = mid;
   recording = false;
   finalizing = true;
-  clearTimeout(timeout);
-  if (!autoSend.checked) releaseMic();
   micState();
   try {
     motion.think("user.speech.end");
-    let text = await live.finish();
+    sealSegment();
+    const results = await Promise.all(parts);
     if (id !== mid) return;
-    if (!text) {
-      const pcm = new Int16Array(frames.reduce((n, f) => n + f.length, 0));
-      let offset = 0;
-      for (const frame of frames) {
-        pcm.set(frame, offset);
-        offset += frame.length;
-      }
-      recognition = new AbortController();
-      const ctrl = recognition;
-      const timer = setTimeout(() => ctrl.abort(), 9000);
-      try {
-        const r = await fetch("https://cfl.yiyo.work/api/listen", {
-          signal: ctrl.signal,
-          method: "POST",
-          headers: { "X-CFL": "1" },
-          body: pcm,
-        });
-        if (!r.ok) throw Error();
-        text = (await r.json()).text;
-      } finally {
-        clearTimeout(timer);
-      }
+    if (results.includes(null)) throw Error("Incomplete voice input");
+    const text = results.join("");
+    if (text.length > 1000) {
+      motion.idle();
+      notice("这段话太长，请分几次说");
+      return;
     }
     if (id !== mid) return;
     if (text?.trim()) ask(text, false, true);
@@ -895,6 +914,7 @@ async function finishMic(cancel = false) {
   } finally {
     if (id === mid) {
       finalizing = false;
+      parts = [];
       frames = [];
       live = null;
       micState();
@@ -908,8 +928,8 @@ function beginPhrase() {
   motion.listen();
   recording = true;
   frames = buffered;
-  live = recognitionStream(mid);
-  timeout = setTimeout(() => finishMic(), 25000);
+  recognition = new AbortController();
+  startSegment();
   micState();
 }
 function processFrame(pcm, rms) {
@@ -931,7 +951,7 @@ function processFrame(pcm, rms) {
           background * (recording ? 1.6 : 2.3),
         ));
   if (!recording) {
-    if (!wanted || !autoSend.checked) return;
+    if (!wanted) return;
     preroll.push(pcm);
     while (preroll.length > 10) preroll.shift();
     if (!loud && !playing)
@@ -943,14 +963,31 @@ function processFrame(pcm, rms) {
     return;
   }
   mic.style.setProperty("--level", Math.min(1, rms * 15).toFixed(2));
+  if (!live) {
+    preroll.push(pcm);
+    if (preroll.length > 10) preroll.shift();
+    if (!loud) return;
+    frames = preroll;
+    preroll = [];
+    quiet = 0;
+    startSegment();
+    return;
+  }
   frames.push(pcm);
   live.write(pcm);
   quiet = loud ? 0 : quiet + pcm.length;
-  if (autoSend.checked && quiet >= 12800) finishMic();
+  if (quiet >= 24000) {
+    if (autoSend.checked) finishMic();
+    else sealSegment();
+  } else if (frames.length >= 550 || performance.now() - segmentStart >= 20000) {
+    sealSegment();
+    startSegment();
+  }
 }
 async function openMic() {
   if (opening || track || document.hidden) return;
   clearTimeout(retry);
+  retry = null;
   const token = ++epoch;
   micError = "";
   opening = true;
@@ -1012,7 +1049,6 @@ async function openMic() {
       if (token === epoch) micState();
     };
     context.resume().catch(() => {});
-    if (!autoSend.checked) beginPhrase();
     micState();
   } catch (err) {
     if (token !== epoch) return;
@@ -1040,42 +1076,15 @@ function setContinuous(on) {
 }
 autoSend.onchange = () => {
   localStorage.setItem("cfl-auto", autoSend.checked ? "on" : "off");
-  setContinuous(autoSend.checked);
+  micState();
 };
 mic.onclick = () => {
-  if (finalizing) return cancelInput();
-  if (opening) {
-    capture?.resume().catch(() => {});
+  if (track || opening || retry) {
+    setContinuous(false);
+    notice("麦克风已关闭，再点一次开启");
+  } else {
     audio();
-    notice("请允许浏览器使用麦克风");
-    return;
-  }
-  if (
-    track &&
-    (!track.active ||
-      track.getAudioTracks()[0]?.muted ||
-      capture.state === "closed")
-  ) {
-    cancelInput();
-    releaseMic();
-  }
-  if (track && capture.state !== "running") {
-    capture.resume().catch(() => notice("请重新开启麦克风"));
-    audio();
-    return;
-  }
-  if (autoSend.checked) {
-    if (track) {
-      setContinuous(false);
-      notice("麦克风已关闭，再点一次开启");
-    } else {
-      audio();
-      setContinuous(true);
-    }
-  } else if (recording) finishMic();
-  else if (!opening) {
-    audio();
-    openMic();
+    setContinuous(true);
   }
 };
 function unlockVoice(e) {
