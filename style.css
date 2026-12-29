@@ -242,3 +242,31 @@ dialog[open]{z-index:50;background:white}
 @media(max-width:380px){body header nav button,body header nav #historyBtn,body header nav #switcher,body header nav #voiceBtn{width:40px;min-width:0;padding:0;font-size:13px}}
 @media(max-width:352px){body header nav button,body header nav #historyBtn,body header nav #switcher,body header nav #voiceBtn{width:35px}}
 @media(min-width:413px) and (max-width:445px){body header nav{gap:3px}body header .brand svg{width:30px}}
+
+/* Version navigation stays outside the character and settings controls. */
+#editions{padding:4px;border-radius:32px;gap:2px;background:#051b48c9;border:1px solid #c7e8ff66;box-shadow:0 3px 16px #02113238}
+#editions a{font-size:15px;font-weight:650;text-decoration:none;color:#e5f3ff;border-radius:24px;line-height:38px;padding:0 20px;white-space:nowrap}
+#editions a[aria-current]{color:#1048af;background:#fff}
+#editions a:focus-visible{outline:2px solid #8df5ff}
+#helloDaily[hidden],body.daily #switcher,body.daily #actions,body.daily #reset{display:none}
+#helloDaily{padding:0 16px}
+.daily .person[data-id="0"] div{background-image:url(daily/lian.webp)}
+.daily .person[data-id="1"] div{background-image:url(daily/sai.webp)}
+.daily aside .person div{background-position:center;background-size:cover}
+.daily:not(.film) #hero{visibility:hidden}
+.daily-error #bounds{display:block;background:center/contain no-repeat url(daily/lian.webp)}
+.daily-error[data-role="1"] #bounds{background-image:url(daily/sai.webp)}
+@media(max-width:1100px){.brand strong{display:none}}
+@media(max-width:900px),(max-aspect-ratio:11/10),(max-height:540px) and (pointer:coarse){
+  body:not(.typing) header{display:grid;grid-template-columns:1fr auto;row-gap:7px}
+  header nav:last-child{justify-self:end}
+  #editions{grid-column:1/-1;grid-row:2;justify-self:center;padding:3px}
+  #editions a{font-size:14px;line-height:30px;padding:0 24px}
+  #helloDaily{font-size:14px;padding:0 10px}
+}
+@media(max-height:540px) and (min-width:580px){
+  body:not(.typing) header{display:flex}
+  #editions a{padding:0 11px}
+}
+@media(max-width:360px){#helloDaily svg{display:none}}
+#film + canvas[hidden]{display:none}

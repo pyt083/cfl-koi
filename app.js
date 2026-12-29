@@ -1,5 +1,16 @@
-import { Motion } from "./avatar/controller.js";
+import { Motion } from "./avatar/controller.js?v=day1";
+const query = new URLSearchParams(location.search);
+const daily = query.get("edition") === "daily";
+if (daily) {
+  document.body.classList.add("daily");
+  document.title = "CFL 日常版 · 小联联和小赛赛";
+  $("#editions a").removeAttribute("aria-current");
+  $("#editions a:last-child").setAttribute("aria-current", "page");
+  $("#helloDaily").hidden = false;
+  $("#helloDaily").onclick = () => canvas.click();
+}
 const motion = (window.motion = new Motion());
+motion.daily = daily;
 let turn = 0,
   paused = false;
 window.notice = notice;
@@ -95,7 +106,7 @@ function stop() {
   silence();
 }
 const post = (path, data, signal) =>
-  fetch("https://yiyo.work/api/" + path, {
+  fetch("https://cfl.yiyo.work/api/" + path, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-CFL": "1" },
     body: JSON.stringify(data),
@@ -121,7 +132,7 @@ const chosen = (i) =>
         : styles[i] === "soft"
           ? "soft"
           : "quick";
-fetch("https://yiyo.work/api/voices")
+fetch("https://cfl.yiyo.work/api/voices")
   .then((r) => r.json())
   .then((data) => {
     fast = !!data.fast;
@@ -444,6 +455,7 @@ function select(i) {
   stop();
   finishMic(true);
   red = i;
+  document.body.dataset.role = String(i);
   motion.reset(i);
   updateMode();
   $("#reset").click();
@@ -682,7 +694,7 @@ function recognitionStream(id) {
   });
   try {
     ws = new WebSocket(
-      "wss://yiyo.work/api/listen/live" +
+      "wss://cfl.yiyo.work/api/listen/live" +
         (aliAsr && aliListen.checked ? "?engine=ali" : ""),
     );
     ws.onopen = () => {
@@ -838,7 +850,7 @@ async function finishMic(cancel = false) {
       const ctrl = recognition;
       const timer = setTimeout(() => ctrl.abort(), 9000);
       try {
-        const r = await fetch("https://yiyo.work/api/listen", {
+        const r = await fetch("https://cfl.yiyo.work/api/listen", {
           signal: ctrl.signal,
           method: "POST",
           headers: { "X-CFL": "1" },
@@ -1085,6 +1097,13 @@ function updateMode() {
     : "点击打招呼，拖动旋转，滚轮缩放";
 }
 motion.onFallback = () => {
+  if (daily) {
+    document.body.classList.add("daily-error");
+    $("#helloDaily").textContent = "重新加载";
+    $("#helloDaily").onclick = () => location.reload();
+    notice("日常版视频加载失败，请重新加载");
+    return;
+  }
   ensureArena();
   updateMode();
   notice("视频暂不可用，已恢复原角色");
@@ -1130,8 +1149,7 @@ input.addEventListener("input", () => {
 });
 ideas();
 if (wanted) openMic();
-const query = new URLSearchParams(location.search);
-const use3D = query.get("mode") === "3d";
+const use3D = !daily && query.get("mode") === "3d";
 if (use3D) ensureArena();
 select(query.get("role") === "xiaosaisai" ? 1 : 0);
 window.addEventListener("pagehide", () => {

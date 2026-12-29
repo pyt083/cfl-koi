@@ -1,4 +1,4 @@
-import { Stage } from "./player.js";
+import { Stage } from "./player.js?v=day1";
 export function intent(q) {
   const matches = /** @type {Array<[RegExp,string]>} */ ([
     [/难过|累|不开心|失落|输掉|失败|紧张|伤心|没通过/, "comfort"],
@@ -24,6 +24,7 @@ function pick(arr) {
 }
 export class Motion {
   constructor() {
+    this.daily = false;
     this.hint = "";
     this.onFallback = () => {};
     this.channels = [0, 1].map((i) => ({
@@ -73,6 +74,18 @@ export class Motion {
     });
   }
   async init(enable = true) {
+    if (this.daily) {
+      this.items = await Promise.all(
+        ["lian", "sai"].map(async (key) => {
+          const response = await fetch("./daily/" + key + ".json?v=1");
+          if (!response.ok) throw Error("日常版资源加载失败");
+          return response.json();
+        }),
+      );
+      this.enabled = true;
+      this.reset(this.mode);
+      return;
+    }
     const get = async (file) =>
       (
         await fetch("./avatar/avatar-motion-" + file + ".json", {
@@ -131,6 +144,25 @@ export class Motion {
   }
   go(codes, state, p, why, force = false, once = false) {
     if (!this.enabled || (!force && this.priority > p)) return;
+    // Both microphone and TTS states reuse the same take without rewinding.
+    if (this.daily) {
+      const asset = this.choose(this.base);
+      this.cancel();
+      this.state = state;
+      this.priority = p;
+      this.assets = [asset];
+      this.log(why);
+      this.stage.paused = false;
+      if (
+        this.stage.active[0]?.asset === asset &&
+        !this.stage.pending?.length
+      ) {
+        this.stage.resume();
+      } else if (!this.stage.pending?.includes(asset.id)) {
+        this.stage.show([asset], () => {});
+      }
+      return;
+    }
     const assets = codes.map((n) => this.choose(n));
     if (assets.some((a) => !a)) {
       if (state === "IDLE") {
@@ -209,7 +241,8 @@ export class Motion {
     this.onFallback?.();
   }
   warm(codes) {
-    if(this.stage.mobile) return;
+    if (this.daily) return;
+    if (this.stage.mobile) return;
     if (this.enabled)
       for (const n of codes) {
         const a = this.choose(n);
@@ -228,6 +261,7 @@ export class Motion {
     );
   }
   schedule() {
+    if (this.daily) return;
     this.cancel();
     if (document.hidden || !this.enabled) return;
     const schedule = (pool, period, side = -1) => {
@@ -354,6 +388,11 @@ export class Motion {
     this.log(paused ? "tts.audio.pause" : "tts.audio.resume");
   }
   end() {
+    if (this.daily) {
+      this.plan = null;
+      this.idle("tts.audio.end");
+      return;
+    }
     const n = this.plan?.action;
     this.plan = null;
     this.idle("tts.audio.end");
