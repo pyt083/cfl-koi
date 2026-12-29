@@ -1,4 +1,4 @@
-import { Stage } from "./player.js?v=day1";
+import { Stage } from "./player.js?v=mic2";
 export function intent(q) {
   const matches = /** @type {Array<[RegExp,string]>} */ ([
     [/难过|累|不开心|失落|输掉|失败|紧张|伤心|没通过/, "comfort"],

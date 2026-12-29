@@ -1,4 +1,4 @@
-import { Motion } from "./avatar/controller.js?v=day1";
+import { Motion } from "./avatar/controller.js?v=mic2";
 const query = new URLSearchParams(location.search);
 const daily = query.get("edition") === "daily";
 if (daily) {
@@ -54,17 +54,9 @@ const intro = [
   "我是小赛赛，十号前锋。准备好了吗？赛赛冲！",
 ];
 function buttons() {
+  micState();
   $("#pause").hidden = !playing;
   $("#pause").textContent = paused ? "继续" : "暂停";
-  $(".speaker small").textContent = paused
-    ? "已暂停"
-    : playing
-      ? "说话中"
-      : waiting
-        ? "生成语音中…"
-        : busy
-          ? "回复中"
-          : "在线";
   icon("send", busy ? "square" : "send-horizontal", busy ? "停止回复" : "发送");
   icon(
     "repeat",
@@ -761,38 +753,65 @@ let opening = false,
   quiet = 0,
   background = 0.002;
 const mic = $("#mic");
+let micError = "";
+function blockedInput() {
+  return document.hidden || document.querySelector("dialog[open]") ||
+    (autoSend.checked && input.value.trim());
+}
 function micState() {
   const device = track?.getAudioTracks()[0];
-  const running =
-    device?.readyState === "live" &&
-    !device.muted &&
-    capture?.state === "running";
+  const running = Boolean(device?.readyState === "live" && device.enabled &&
+    !device.muted && capture?.state === "running");
+  const active = running && !blockedInput() && !finalizing;
+  const rec = active && recording;
+  let state = "off", label = micError || "麦克风关", hint = "点麦克风或打字";
+  if (finalizing) {
+    state = "processing";
+    label = "识别中";
+    hint = "正在识别上一句";
+  } else if (opening) {
+    label = "连接中";
+    hint = "请允许使用麦克风";
+  } else if (track && !running) {
+    label = "未收音";
+    hint = "点麦克风重试";
+  } else if (running && !active) {
+    label = "收音暂停";
+    hint = "正在输入文字";
+  } else if (rec) {
+    state = "record";
+    label = "录音中";
+    hint = autoSend.checked ? "说完自动发送" : "再点一次发送";
+  } else if (active) {
+    state = "ready";
+    label = "麦克风开";
+    hint = playing && !paused ? "可说话打断" : "等你说话";
+  }
   mic.classList.toggle("armed", running);
-  mic.classList.toggle("on", recording);
+  mic.classList.toggle("on", rec);
+  mic.dataset.state = state;
   mic.setAttribute("aria-pressed", String(running));
-  mic.title =
-    recording && !autoSend.checked
-      ? "结束并发送"
-      : running
-        ? "关闭麦克风"
-        : "开启麦克风";
-  mic.setAttribute("aria-label", mic.title);
-  input.placeholder = finalizing
-    ? "正在识别…"
-    : recording
-      ? autoSend.checked
-        ? "正在听，说完自动发送…"
-        : "正在听，再点一次发送…"
-      : running
-        ? aliAsr && aliListen.checked
-          ? "阿里云识别已开启，直接说话…"
-          : "麦克风已开，直接说话…"
-        : opening
-          ? "正在连接麦克风…"
-          : track
-            ? "点击麦克风开始对话"
-            : "点麦克风说话，或输入文字…";
+  mic.title = finalizing ? "取消识别" : recording && !autoSend.checked
+    ? "结束并发送" : running ? "关闭麦克风" : "开启麦克风";
+  mic.setAttribute("aria-label", label + "，" + mic.title);
+  $("#micLabel").textContent = label;
+  $("#micStatus").textContent = label + "，" + hint;
+  if (!rec) mic.style.removeProperty("--level");
+  $(".speaker small").textContent = rec ? "正在听" : finalizing ? "识别中" : paused
+    ? "已暂停"
+    : playing
+      ? "说话中"
+      : waiting
+        ? "生成语音中…"
+        : busy
+          ? "回复中"
+          : "在线";
+  input.placeholder = hint;
 }
+new MutationObserver(() => {
+  if (recording && document.querySelector("dialog[open]")) finishMic(true);
+  micState();
+}).observe(document.body, {subtree:true, attributes:true, attributeFilter:["open"]});
 function releaseMic() {
   ++epoch;
   opening = false;
@@ -896,9 +915,7 @@ function beginPhrase() {
 function processFrame(pcm, rms) {
   if (
     finalizing ||
-    document.hidden ||
-    document.querySelector("dialog[open]") ||
-    (autoSend.checked && input.value.trim())
+    blockedInput()
   ) {
     preroll = [];
     attack = 0;
@@ -925,6 +942,7 @@ function processFrame(pcm, rms) {
     if (attack >= (playing ? 3000 : 1500)) beginPhrase();
     return;
   }
+  mic.style.setProperty("--level", Math.min(1, rms * 15).toFixed(2));
   frames.push(pcm);
   live.write(pcm);
   quiet = loud ? 0 : quiet + pcm.length;
@@ -934,6 +952,7 @@ async function openMic() {
   if (opening || track || document.hidden) return;
   clearTimeout(retry);
   const token = ++epoch;
+  micError = "";
   opening = true;
   micState();
   try {
@@ -997,6 +1016,7 @@ async function openMic() {
     micState();
   } catch (err) {
     if (token !== epoch) return;
+    micError = err.name === "NotAllowedError" ? "未授权" : "不可用";
     releaseMic();
     input.placeholder =
       err.name === "NotAllowedError"
@@ -1023,6 +1043,7 @@ autoSend.onchange = () => {
   setContinuous(autoSend.checked);
 };
 mic.onclick = () => {
+  if (finalizing) return cancelInput();
   if (opening) {
     capture?.resume().catch(() => {});
     audio();
@@ -1146,6 +1167,7 @@ function library() {
 }
 input.addEventListener("input", () => {
   if (recording || finalizing) finishMic(true);
+  micState();
 });
 ideas();
 if (wanted) openMic();

@@ -1,4 +1,3 @@
-import { Mouth } from "./mouth.js";
 const mobile =
   matchMedia("(pointer:coarse)").matches ||
   /Android|iPhone|iPad|MicroMessenger|HarmonyOS/i.test(navigator.userAgent);
@@ -250,14 +249,12 @@ export class Stage {
     return v;
   }
   freeze() {
-    this.mouth?.close();
     cancelAnimationFrame(this.frame);
     for (const v of this.pool.values()) if (!v.paused) v.pause();
   }
   async show(assets, end, once = false) {
     const id = ++this.id;
     this.freeze();
-    this.mouth?.close();
     this.prompt.hidden = true;
     clearTimeout(this.playCheck);
     this.pending = assets.map((a) => a.id);
@@ -379,21 +376,6 @@ export class Stage {
           w,
           h,
         );
-        if (a.mouth) {
-          this.mouth ??= new Mouth();
-          const bottom = box
-            ? (box.y * H) / innerHeight + size / 2
-            : H * (small ? 0.698 : 0.73);
-          this.mouth.draw(
-            v,
-            a.mouth,
-            center - w * cx,
-            bottom - h * foot,
-            w,
-            h,
-            c,
-          );
-        }
       });
       document.body.classList.add("film");
     };

@@ -270,3 +270,20 @@ dialog[open]{z-index:50;background:white}
 }
 @media(max-width:360px){#helloDaily svg{display:none}}
 #film + canvas[hidden]{display:none}
+
+/* Keep capture status visible even when a typed message hides the placeholder. */
+#micStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+form #mic{position:relative;aspect-ratio:auto;flex:none;min-width:110px;padding:0 13px;gap:6px;border-radius:32px;font-size:14px;font-weight:650;white-space:nowrap;color:#415572;background:#e9eff7}
+form #mic svg{width:20px;height:20px}
+form #mic.armed:not(.on):after{display:none}
+form #mic[data-state=ready]{color:white;background:#057555}
+form #mic.armed[data-state=off],form #mic[data-state=off]{color:#415572;background:#e9eff7}
+form #mic.armed[data-state=processing],form #mic[data-state=processing]{color:white;background:#215ecd}
+form #mic.on{background:#c32c3d;color:white;animation:none}
+#mic.on #level{position:absolute;bottom:5px;width:55%;height:3px;border-radius:4px;background:#ffffff4d;overflow:hidden}
+#level:before{content:"";display:block;height:100%;background:white;transform-origin:left;transform:scaleX(var(--level,0));transition:transform 60ms linear}
+@media(max-width:520px),(max-height:520px){
+ form #mic{min-width:92px;gap:3px;padding:0 7px;font-size:13px}
+ form #mic svg{width:18px;height:18px}
+ form input::placeholder{font-size:14px}
+}

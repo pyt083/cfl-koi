@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <link rel="icon" href="26bd.svg"><title>CFL 数字人互动球场</title>
-<link rel="stylesheet" href="style.css?v=day1">
+<link rel="stylesheet" href="style.css?v=mic2">
 <body>
 <header><div class="brand"><svg viewBox="0 0 80 58" width="68" fill="white"><path d="M39 10L4 12 31 18M29 23L0 26 27 31M29 36L8 40 34 44"/><circle cx="52" cy="29" r="26"/><g fill="#1263ee" stroke="#1263ee" stroke-linejoin="round" stroke-width="2"><path d="M51 19l10 7-4 11H45l-3-11ZM45 8l7 4 8-4Q52 5 45 8M31 26l7-8 0-6Q32 17 31 26M73 26l-7-8v-6q6 6 7 14M33 39l10 2 4 9q-10-3-14-11M71 39l-10 2-4 9q10-3 14-11"/><path d="M52 10v12M36 17l8 10M67 17l-8 10M41 44l6-9M62 44l-6-9"/></g></svg><b>CFL</b><strong>互动球场</strong></div>
 <nav id="editions" aria-label="数字人版本">
@@ -14,7 +14,7 @@
 <div class="player"><div class="shadow"></div><canvas id="hero" width="900" height="1110" title="点击打招呼，拖动旋转，滚轮缩放" role="button" tabindex="0" aria-label="和角色打招呼"></canvas></div>
 <section><div class="speaker"><b id="nameTag">小联联</b><small>在线</small><button hidden id="pause">暂停</button><button id="repeat" title="朗读回复"></button></div><div id="reply" aria-live="polite"></div></section>
 </main>
-<footer><div id="ideas"></div><form><button type="button" id="mic" title="点击说话"><i data-lucide="mic"></i></button><input enterkeyhint="send" maxlength="500" autocomplete="off" placeholder="和小联联聊点什么吧…" aria-label="聊天内容"><button id="send" title="发送"></button></form>
+<footer><div id="ideas"></div><form><button type="button" id="mic" title="点击说话"><i data-lucide="mic"></i><span id="micLabel">麦克风关</span><span id="level" aria-hidden="true"></span></button><span id="micStatus" role="status" aria-atomic="true"></span><input enterkeyhint="send" maxlength="500" autocomplete="off" placeholder="和小联联聊点什么吧…" aria-label="聊天内容"><button id="send" title="发送"></button></form>
 <a id="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="display:block;width:fit-content;margin:4px auto 0;font-size:12px;line-height:20px;color:#fff;text-shadow:0 1px 4px #001936;text-decoration:none;pointer-events:auto">粤ICP备2026209175号</a>
 </footer>
 <dialog><div class="title"><b>对话记录</b><button id="closeBtn" title="关闭"><i data-lucide="x"></i></button></div><article></article><button id="clearBtn">清空当前角色记录</button></dialog><dialog id="motions"><div class="title"><b>动作库</b><button class="close" title="关闭"><i data-lucide="x"></i></button></div><div id="clips"></div><div id="grid"></div></dialog><output hidden></output>
@@ -28,5 +28,5 @@
 <div id="musicHint" role="status"></div>
 </dialog>
 <audio id="sea" loop playsinline preload="none" src="./sea.mp3"></audio>
-<script src="icons.js"></script><script src="interactive.js?v=641"></script><script src="controls.js?v=641"></script><script defer src="music.js?v=653"></script><script type="module" src="app.js?v=day1"></script>
+<script src="icons.js"></script><script src="interactive.js?v=641"></script><script src="controls.js?v=641"></script><script defer src="music.js?v=653"></script><script type="module" src="app.js?v=mic2"></script>
 </body></html>
